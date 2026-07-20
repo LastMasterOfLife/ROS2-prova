@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug offboard_control_node (avvia PX4+QGC+ROS2)",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "localhost",
+        "port": 5678
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}/src/offboard_control/offboard_control",
+          "remoteRoot": "${workspaceFolder}/build/offboard_control/offboard_control"
+        },
+        {
+          "localRoot": "${workspaceFolder}/src/offboard_control/offboard_control",
+          "remoteRoot": "${workspaceFolder}/src/offboard_control/offboard_control"
+        }
+      ],
+      "justMyCode": false,
+      "preLaunchTask": "ROS2 Launch offboard_control (debug)"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PX4 SITL + Gazebo (gz_x500)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["${workspaceFolder}/.vscode/scripts/start_px4.sh"],
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "stack"
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^ZZZ_NO_MATCH_ZZZ$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "TASK_BEGIN_PX4",
+          "endsPattern": "logger started|gia in esecuzione"
+        }
+      }
+    },
+    {
+      "label": "QGroundControl",
+      "type": "shell",
+      "command": "bash",
+      "args": ["${workspaceFolder}/.vscode/scripts/start_qgc.sh"],
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "silent",
+        "group": "stack"
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^ZZZ_NO_MATCH_ZZZ$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "TASK_BEGIN_QGC",
+          "endsPattern": "QGC_READY"
+        }
+      }
+    },
+    {
+      "label": "ROS2 Launch offboard_control (debug)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["${workspaceFolder}/.vscode/scripts/ros2_launch_debug.sh"],
+      "isBackground": true,
+      "dependsOn": [
+        "PX4 SITL + Gazebo (gz_x500)",
+        "QGroundControl"
+      ],
+      "dependsOrder": "parallel",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "stack"
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^ZZZ_NO_MATCH_ZZZ$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "TASK_BEGIN_ROS2_LAUNCH",
+          "endsPattern": "debugpy in attesa di attach"
+        }
+      }
+    },
+    {
+      "label": "ROS2 Launch offboard_control (run, senza debug)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["${workspaceFolder}/.vscode/scripts/ros2_launch_run.sh"],
+      "isBackground": true,
+      "dependsOn": [
+        "PX4 SITL + Gazebo (gz_x500)",
+        "QGroundControl"
+      ],
+      "dependsOrder": "parallel",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "stack"
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^ZZZ_NO_MATCH_ZZZ$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "TASK_BEGIN_ROS2_LAUNCH",
+          "endsPattern": "Offboard control node avviato|CON: Got HEARTBEAT"
+        }
+      }
+    },
+    {
+      "label": "STOP tutto (PX4 + QGC + ROS2)",
+      "type": "shell",
+      "command": "bash",
+      "args": ["${workspaceFolder}/.vscode/scripts/stop_all.sh"],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "stack"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "colcon build (offboard_control)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "source /opt/ros/humble/setup.bash && cd /home/aconrado/ros2_ws && colcon build --packages-select offboard_control --symlink-install"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
